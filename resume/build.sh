@@ -6,16 +6,16 @@ stage=$(mktemp -d "$PWD/.resume.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 
 "${PANDOC:-pandoc}" resume.md --from=markdown-smart --to=html5 --wrap=none \
-  --template=template.html --metadata pagetitle='Mannan Shukla - Resume' -o "$stage/index.html"
+  --template=template.html --metadata pagetitle='Mannan Shukla - Resume' -o "$stage/resume.html"
 
 if [[ ${1:-} == --check ]]; then
-  diff -u index.html "$stage/index.html"
+  diff -u resume.html "$stage/resume.html"
   pdf=resume.pdf
 else
   ln -s "$PWD/resume.css" "$PWD/fonts" "$stage/"
   pdf="$stage/resume.pdf"
   "$CHROME" --headless --disable-gpu --log-level=3 --no-pdf-header-footer \
-    --print-to-pdf="$pdf" "file://$stage/index.html"
+    --print-to-pdf="$pdf" "file://$stage/resume.html"
 fi
 
 if ! pdfinfo "$pdf" | grep -E '^Pages: +1$' >/dev/null; then
@@ -35,6 +35,6 @@ for mode in -layout -raw; do
 done
 
 if [[ ${1:-} != --check ]]; then
-  mv "$stage/index.html" "$stage/resume.pdf" .
+  mv "$stage/resume.html" "$stage/resume.pdf" .
 fi
 echo 'The web page and one-page PDF match the Markdown.'

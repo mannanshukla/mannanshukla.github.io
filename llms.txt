@@ -12,6 +12,6 @@
 ## About
 
 - [Home](https://mannan.dev/): Landing page with links.
-- [Resume](https://mannan.dev/resume/) and [one-page PDF](https://mannan.dev/resume/resume.pdf).
+- [Resume (PDF)](https://mannan.dev/resume/resume.pdf) and [HTML version](https://mannan.dev/resume/resume.html).
 - [GitHub](https://github.com/mannanshukla): Code.
 - [LinkedIn](https://linkedin.com/in/mannanshukla): Work history.

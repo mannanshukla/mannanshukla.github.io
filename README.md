@@ -7,7 +7,8 @@ Edit [resume/resume.md](resume/resume.md) and run `make -C resume` with Pandoc,
 Google Chrome and Poppler installed. Set `CHROME` to the browser executable
 if it is outside the default macOS location.
 
-The build renders [the web page](resume/index.html) and prints that same HTML
-to [the PDF](resume/resume.pdf). Commit both outputs with the source.
+The build renders [the web page](resume/resume.html) and prints that same HTML
+to [the PDF](resume/resume.pdf). The [redirect](resume/index.html) sends
+`/resume` and `/resume/` to the PDF. Commit both outputs with the source.
 `make -C resume check` verifies the saved page and the PDF's page count,
 line breaks and extracted text without launching Chrome.

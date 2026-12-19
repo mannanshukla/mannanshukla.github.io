@@ -1,0 +1,6 @@
+# Pandoc builds resume/resume.html. Keep Jekyll from rendering a second copy.
+exclude:
+  - resume/resume.md
+  - resume/template.html
+  - resume/build.sh
+  - resume/Makefile
