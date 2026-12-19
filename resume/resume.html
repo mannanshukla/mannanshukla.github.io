@@ -23,40 +23,41 @@
 <p><strong>spawnpoint</strong> · San Francisco, CA · <a href="https://getspawnpoint.com">getspawnpoint.com</a></p>
 <p>Built a hosting platform that lets developers deploy apps from Claude Code or Codex and share private links.</p>
 <ul>
-<li>Wrote a Go MCP server with 41 tools so coding agents can deploy apps and provision databases.</li>
+<li>Wrote a Go MCP server with 41 tools for deploying apps, provisioning databases and inspecting logs.</li>
 <li>Built a 35-task eval suite to tune prompts, cutting Qwen 3.5 4B file input errors from 13 to 4 in 7 paired runs.</li>
-<li>Isolated each app backend on its own EC2 virtual machine and served static sites directly from S3.</li>
-<li>Cut median deploy time for a 4 MB app from <a href="https://getspawnpoint.com/blog/the-machine-makes-the-first-move/">93 to 72 seconds</a> by having each VM fetch a single archive.</li>
-<li>Added automatic rollback that restored our <a href="https://getspawnpoint.com/blog/building-a-treg-powered-crm/">Discord sales bot</a> in under a minute after a failed update.</li>
-<li>Secured private links with Auth0 email codes for viewers and app-scoped OAuth 2.1 tokens for MCP clients.</li>
-<li>Built a metered inference gateway that serves open models through the OpenAI and Anthropic SDKs.</li>
+<li>Shipped scheduled jobs and app transfers after a consultant requested nightly exports and client handoffs.</li>
+<li>Added route-level access controls so Auth0-protected apps could receive third-party webhooks.</li>
+<li>Reconciled Stripe webhooks with live subscriptions to prevent stale events from restoring canceled plans.</li>
+<li>Cut median deploy time for a 4 MB app from <a href="https://getspawnpoint.com/blog/the-machine-makes-the-first-move/">93 to 72 seconds</a> by bundling its files into one download.</li>
+<li>Moved deployment state from memory to PostgreSQL so rollouts survive control plane restarts.</li>
 </ul>
 <h3 id="software-engineer-jul-2025---jul-2026">Software Engineer <span class="date">Jul 2025 - Jul 2026</span></h3>
 <p><strong>Voltage Park / Lightning AI</strong> · San Francisco, CA and Redmond, WA</p>
+<p>Built software for the fleet and inference platforms and served on call for production NVIDIA H100 clusters.</p>
 <ul>
-<li>Cut vLLM rollouts from 10-30 minutes to seconds with a Go sidecar that hot-reloads model weights.</li>
 <li>Wrote Kubernetes controllers in Go to recover GPU inference replicas by replaying DynamoDB events.</li>
-<li>Managed a multi-tenant GPU platform with Argo CD, Helm, Cilium, Envoy and NVIDIA GPU Operator.</li>
-<li>Automated Slurm node drains, RMA tickets and Slack alerts for ECC, PCIe, thermal and NCCL faults.</li>
-<li>Resolved scheduling, networking and distributed training incidents on production H100 clusters.</li>
-<li>Balanced S3 traffic across VAST nodes with health-aware P2C routing, lock-free counters and failover.</li>
-<li>Released vp-cloud-sdk, a Python SDK for fleet, node and remediation APIs, through GitHub Actions.</li>
+<li>Cut vLLM rollouts from 10-30 minutes to seconds with a Go sidecar that reloaded model weights in place.</li>
+<li>Released the VP Cloud Python SDK so developers could manage GPU fleets and trigger node remediation.</li>
+<li>Built a client-side S3 load balancer with lock-free request tracking and failover across VAST nodes.</li>
+<li>Provisioned and operated multi-tenant Kubernetes clusters with Terraform, Helm and Argo CD.</li>
+<li>Resolved GPU scheduling and storage incidents and traced DNS failures through Cilium and CoreDNS.</li>
+<li>Automated Slurm node drains and repair tickets for ECC errors, PCIe faults, overheating and NCCL stalls.</li>
 </ul>
 <h2 id="projects">Projects</h2>
-<h3 id="qwen2.5-0.5b-inference-engine">Qwen2.5-0.5B Inference Engine</h3>
+<h3 id="bring-your-own-model">Bring Your Own Model</h3>
 <ul>
-<li>Designed a PyTorch runtime for an RTX 4090 with KV caching, continuous batching and chunked prefill.</li>
-<li>Built a test workload to measure stalls across four streams when a 2,048-token prompt arrives.</li>
+<li>Built a vLLM service that turns a Hugging Face model revision into an OpenAI-compatible endpoint.</li>
+<li>Implemented a Kubernetes operator in Go to enforce GPU memory limits and roll back failed updates.</li>
 </ul>
 <h2 id="technical-skills">Technical Skills</h2>
 <p><strong>Languages</strong> Go, Python, TypeScript, Bash<br />
-<strong>ML &amp; agents</strong> PyTorch, Hugging Face, LoRA, LangGraph, Kubeflow, Model Context Protocol (MCP)<br />
-<strong>Inference</strong> vLLM, SGLang, TensorRT, NVIDIA Dynamo, PagedAttention, KV caching, continuous batching<br />
-<strong>Infrastructure</strong> AWS, PostgreSQL, Kubernetes, Docker, Helm, Terraform, Cilium, Slurm, CUDA, NCCL, DCGM<br />
-<strong>Operations</strong> Argo CD, GitOps, CI/CD, GitHub Actions, Prometheus, Grafana, Caddy, Auth0, Stripe</p>
+<strong>Backend &amp; APIs</strong> Node.js, PostgreSQL, DynamoDB, OpenAPI, OAuth 2.1, Auth0, Stripe, Model Context Protocol<br />
+<strong>Platform</strong> Linux, AWS (EC2, S3, RDS), Kubernetes, Docker, Helm, Terraform, Argo CD, GitHub Actions<br />
+<strong>GPU systems</strong> Slurm, NVIDIA GPU Operator, DCGM, CUDA, NCCL, vLLM, PyTorch, Hugging Face<br />
+<strong>Site reliability</strong> Prometheus, Grafana, CloudWatch, Cilium, CoreDNS, WireGuard, incident response</p>
 <h2 id="education">Education</h2>
 <h3 id="rutgers-university---new-brunswick-may-2025">Rutgers University - New Brunswick <span class="date">May 2025</span></h3>
-<p>Bachelor of Science in Computer Science, cum laude · President, Student Linux User Group (RUSLUG)</p>
+<p>Bachelor of Science in Computer Science, cum laude · President, Student Linux User Group (<a href="https://ruslug.org/">SLUG</a>)</p>
   </main>
 </body>
 </html>

@@ -12,43 +12,45 @@ Sunnyvale, CA · U.S. Citizen · [mannan.dev](https://mannan.dev/)
 
 Built a hosting platform that lets developers deploy apps from Claude Code or Codex and share private links.
 
-- Wrote a Go MCP server with 41 tools so coding agents can deploy apps and provision databases.
+- Wrote a Go MCP server with 41 tools for deploying apps, provisioning databases and inspecting logs.
 - Built a 35-task eval suite to tune prompts, cutting Qwen 3.5 4B file input errors from 13 to 4 in 7 paired runs.
-- Isolated each app backend on its own EC2 virtual machine and served static sites directly from S3.
-- Cut median deploy time for a 4 MB app from [93 to 72 seconds](https://getspawnpoint.com/blog/the-machine-makes-the-first-move/) by having each VM fetch a single archive.
-- Added automatic rollback that restored our [Discord sales bot](https://getspawnpoint.com/blog/building-a-treg-powered-crm/) in under a minute after a failed update.
-- Secured private links with Auth0 email codes for viewers and app-scoped OAuth 2.1 tokens for MCP clients.
-- Built a metered inference gateway that serves open models through the OpenAI and Anthropic SDKs.
+- Shipped scheduled jobs and app transfers after a consultant requested nightly exports and client handoffs.
+- Added route-level access controls so Auth0-protected apps could receive third-party webhooks.
+- Reconciled Stripe webhooks with live subscriptions to prevent stale events from restoring canceled plans.
+- Cut median deploy time for a 4 MB app from [93 to 72 seconds](https://getspawnpoint.com/blog/the-machine-makes-the-first-move/) by bundling its files into one download.
+- Moved deployment state from memory to PostgreSQL so rollouts survive control plane restarts.
 
 ### Software Engineer [Jul 2025 - Jul 2026]{.date}
 
 **Voltage Park / Lightning AI** · San Francisco, CA and Redmond, WA
 
-- Cut vLLM rollouts from 10-30 minutes to seconds with a Go sidecar that hot-reloads model weights.
+Built software for the fleet and inference platforms and served on call for production NVIDIA H100 clusters.
+
 - Wrote Kubernetes controllers in Go to recover GPU inference replicas by replaying DynamoDB events.
-- Managed a multi-tenant GPU platform with Argo CD, Helm, Cilium, Envoy and NVIDIA GPU Operator.
-- Automated Slurm node drains, RMA tickets and Slack alerts for ECC, PCIe, thermal and NCCL faults.
-- Resolved scheduling, networking and distributed training incidents on production H100 clusters.
-- Balanced S3 traffic across VAST nodes with health-aware P2C routing, lock-free counters and failover.
-- Released vp-cloud-sdk, a Python SDK for fleet, node and remediation APIs, through GitHub Actions.
+- Cut vLLM rollouts from 10-30 minutes to seconds with a Go sidecar that reloaded model weights in place.
+- Released the VP Cloud Python SDK so developers could manage GPU fleets and trigger node remediation.
+- Built a client-side S3 load balancer with lock-free request tracking and failover across VAST nodes.
+- Provisioned and operated multi-tenant Kubernetes clusters with Terraform, Helm and Argo CD.
+- Resolved GPU scheduling and storage incidents and traced DNS failures through Cilium and CoreDNS.
+- Automated Slurm node drains and repair tickets for ECC errors, PCIe faults, overheating and NCCL stalls.
 
 ## Projects
 
-### Qwen2.5-0.5B Inference Engine
+### Bring Your Own Model
 
-- Designed a PyTorch runtime for an RTX 4090 with KV caching, continuous batching and chunked prefill.
-- Built a test workload to measure stalls across four streams when a 2,048-token prompt arrives.
+- Built a vLLM service that turns a Hugging Face model revision into an OpenAI-compatible endpoint.
+- Implemented a Kubernetes operator in Go to enforce GPU memory limits and roll back failed updates.
 
 ## Technical Skills
 
 **Languages** Go, Python, TypeScript, Bash\
-**ML & agents** PyTorch, Hugging Face, LoRA, LangGraph, Kubeflow, Model Context Protocol (MCP)\
-**Inference** vLLM, SGLang, TensorRT, NVIDIA Dynamo, PagedAttention, KV caching, continuous batching\
-**Infrastructure** AWS, PostgreSQL, Kubernetes, Docker, Helm, Terraform, Cilium, Slurm, CUDA, NCCL, DCGM\
-**Operations** Argo CD, GitOps, CI/CD, GitHub Actions, Prometheus, Grafana, Caddy, Auth0, Stripe
+**Backend & APIs** Node.js, PostgreSQL, DynamoDB, OpenAPI, OAuth 2.1, Auth0, Stripe, Model Context Protocol\
+**Platform** Linux, AWS (EC2, S3, RDS), Kubernetes, Docker, Helm, Terraform, Argo CD, GitHub Actions\
+**GPU systems** Slurm, NVIDIA GPU Operator, DCGM, CUDA, NCCL, vLLM, PyTorch, Hugging Face\
+**Site reliability** Prometheus, Grafana, CloudWatch, Cilium, CoreDNS, WireGuard, incident response
 
 ## Education
 
 ### Rutgers University - New Brunswick [May 2025]{.date}
 
-Bachelor of Science in Computer Science, cum laude · President, Student Linux User Group (RUSLUG)
+Bachelor of Science in Computer Science, cum laude · President, Student Linux User Group ([SLUG](https://ruslug.org/))

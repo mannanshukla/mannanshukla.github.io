@@ -151,7 +151,7 @@ ul + h3 { margin-top: 10pt; }
   li + li { margin-top: 5px; }
   ul + h3 { margin-top: 24px; }
   #technical-skills + p { line-height: 1.8; }
-  #technical-skills + p strong { display: inline-block; min-width: 6.8em; }
+  #technical-skills + p strong { display: inline-block; min-width: 8em; }
 }
 
 @media screen and (max-width: 940px) {
