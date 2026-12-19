@@ -1,15 +1,17 @@
 PANDOC ?= pandoc
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
-.PHONY: all clean
+# Ship the same page that Chrome prints. Keep the last good pair if a check fails.
+.PHONY: all check clean index.html resume.pdf resume.html
+all:
+	@PANDOC="$(PANDOC)" CHROME="$(CHROME)" ./build.sh
+	@ln -sf index.html resume.html
 
-all: resume.html resume.pdf
+# Retain the previous local build targets without maintaining a second HTML file.
+index.html resume.pdf resume.html: all
 
-resume.html: resume.md resume.css
-	$(PANDOC) resume.md --standalone --css resume.css --metadata pagetitle='Mannan Shukla' -o resume.html
-
-resume.pdf: resume.html
-	"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=$(CURDIR)/resume.pdf file://$(CURDIR)/resume.html
+check:
+	@PANDOC="$(PANDOC)" ./build.sh --check
 
 clean:
 	rm -f resume.html
