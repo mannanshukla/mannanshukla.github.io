@@ -38,16 +38,16 @@ Built software for the fleet and inference platforms and served on call for prod
 
 ### Bring Your Own Model
 
-- Built a vLLM service that turns a Hugging Face model revision into an OpenAI-compatible endpoint.
-- Implemented a Kubernetes operator in Go to enforce GPU memory limits and roll back failed updates.
+- Built a Kubernetes-native inference platform using NVIDIA Dynamo and vLLM to serve Hugging Face models.
+- Implemented a Go operator for GPU memory admission, model replacement and automatic rollback.
 
 ## Technical Skills
 
 **Languages** Go, Python, TypeScript, Bash\
 **Backend & APIs** Node.js, PostgreSQL, DynamoDB, OpenAPI, OAuth 2.1, Auth0, Stripe, Model Context Protocol\
 **Platform** Linux, AWS (EC2, S3, RDS), Kubernetes, Docker, Helm, Terraform, Argo CD, GitHub Actions\
-**GPU systems** Slurm, NVIDIA GPU Operator, DCGM, CUDA, NCCL, vLLM, PyTorch, Hugging Face\
-**Site reliability** Prometheus, Grafana, CloudWatch, Cilium, CoreDNS, WireGuard, incident response
+**GPU systems** Slurm, NVIDIA GPU Operator, CUDA, NCCL, NVIDIA Dynamo, vLLM, PyTorch, Hugging Face\
+**Site reliability** Prometheus, Grafana, DCGM, CloudWatch, Cilium, CoreDNS, WireGuard, incident response
 
 ## Education
 
